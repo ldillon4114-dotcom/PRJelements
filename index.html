@@ -1503,6 +1503,10 @@ if(new URLSearchParams(location.search).get('bend')){var BT0=tNow;touches['dbgB'
   if(ph>4){delete touches['dbgB'];return;}
   if(ph<2){t.x=.28+ph*.18;t.y=.5+Math.sin(tNow*3)*.08;t.spd=.7;t.px=t.x;t.py=t.y;}
   else{t.spd=0;}},16);}
+var _bd=document.createElement('div');_bd.style.cssText='position:fixed;top:4px;left:4px;z-index:99;color:#0f0;font:12px monospace;background:rgba(0,0,0,.6);padding:4px';document.body.appendChild(_bd);
+var _fps=0,_fc=0,_ft=tNow;
+setInterval(function(){_fc++;if(tNow-_ft>=1){_fps=_fc;_fc=0;_ft=tNow;}
+ _bd.textContent='CRKS='+CRKS.length+' BLDR='+BLDR.length+' CRY='+CRY.length+' GEMS='+GEMS.length+' ARCS='+ARCS.length+' BS='+Object.keys(BS).length+' hold='+(BS['dbgB']?BS['dbgB'].hold.toFixed(2):'-')+' spawned='+(BS['dbgB']?BS['dbgB'].spawned:'-')+' fps='+_fps+' spd='+(touches['dbgB']?touches['dbgB'].spd:'-')+' pW='+pcv.width+' pDpr='+pDpr;},500);
 // ================= ui =================
 var domBox=document.getElementById('doms'),envBox=document.getElementById('envs'),qualBox=document.getElementById('quals'),envLbl=document.getElementById('envLbl'),hsub=document.getElementById('hsub');
 var SUBT={water:'touch the water',earth:'shape the ground',air:'ride the wind',fire:'touch the flame',ice:'grow the frost',bolt:'draw the lightning',metal:'bend the chrome',gem:'grow the gems',turbo:'bend the energy'};
