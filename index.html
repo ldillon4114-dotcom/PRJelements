@@ -1331,7 +1331,6 @@ function bendBG(){
  var vg=pctx.createRadialGradient(w/2,h/2,h*.25,w/2,h/2,h*.85);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');pctx.fillStyle=vg;pctx.fillRect(0,0,w,h);
 }
 function pW9(v){return v}
-function spdPx(t){return Math.sqrt(t.v.x*t.v.x+t.v.y*t.v.y)*pcv.width}
 function bendSweep(){
  for(var id in BS){if(!touches[id]){
   var st=BS[id];delete BS[id];
@@ -1351,7 +1350,7 @@ function bendTouch(id,t,dt){
   if(Sdom==='turbo')emit(t.x,t.y,10);
   return;}
  var dx=px-st.lx,dy=py-st.ly,d=Math.sqrt(dx*dx+dy*dy);
- var sp=spdPx(t);
+ var sp=t.spd||0;
  st.vx=st.vx*.7+dx*.3;st.vy=st.vy*.7+dy*.3;
  if(Sdom==='earth'){
   if(d>7){st.lx=px;st.ly=py;st.moved+=d;st.spawned=0;
@@ -1362,7 +1361,7 @@ function bendTouch(id,t,dt){
    if(st.hold>.4&&!st.spawned&&BLDR.length<10){st.spawned=1;BLDR.push({x:px,y:py,r:0,seed:st.seed,age:0,life:4.5,max:(20+Math.random()*16)*pDpr});sQuake(.45);emit(t.x,t.y,6);}}
  }else if(Sdom==='air'){
   if(d>6){st.lx=px;st.ly=py;
-   var n=Math.min(4,1+Math.round(sp*.02));
+   var n=Math.min(5,1+Math.round(sp*2.5));
    for(var i=0;i<n;i++){var ja=Math.random()*6.283;
     var pp=mkP(t.x,t.y,dx*(14+Math.random()*26)/pcv.width*pcv.width/pcv.width*60,dy*60+Math.sin(ja)*24);
     pp.vx=dx*(30+Math.random()*50)+Math.cos(ja)*20;pp.vy=dy*(30+Math.random()*50)+Math.sin(ja)*20;
@@ -1397,7 +1396,7 @@ function bendTouch(id,t,dt){
   else{st.hold+=dt;
    if(st.hold>.5&&!st.spawned&&GEMS.length<50){st.spawned=1;GEMS.push({x:px,y:py,seed:st.seed,age:0,life:5.5,r:(16+Math.random()*12)*pDpr});sChime2(.6);}}
  }else if(Sdom==='turbo'){
-  var n=Math.min(12,1+Math.round(sp*.06));
+  var n=Math.min(14,1+Math.round(sp*7));
   for(var i=0;i<n;i++){
    var isSpark=Math.random()<.22;
    var pp=mkP(t.x,t.y,0,0);
@@ -1498,12 +1497,12 @@ function drawDeco(dt){
  }
 }
 
-if(new URLSearchParams(location.search).get('bend')){var BT0=tNow;touches['dbgB']={x:.3,y:.55,o:{x:.3,y:.55},v:{x:0,y:0},t0:tNow};
+if(new URLSearchParams(location.search).get('bend')){var BT0=tNow;touches['dbgB']={x:.3,y:.55,px:.3,py:.55,t0:tNow,press:0,dir:1,acc:0,spd:0};
  setInterval(function(){var t=touches['dbgB'];if(!t)return;
   var ph=tNow-BT0;
   if(ph>4){delete touches['dbgB'];return;}
-  if(ph<2){t.x=.28+ph*.18;t.y=.5+Math.sin(tNow*3)*.08;t.v.x=.02;t.v.y=.004;}
-  else{t.v.x=0;t.v.y=0;}},16);}
+  if(ph<2){t.x=.28+ph*.18;t.y=.5+Math.sin(tNow*3)*.08;t.spd=.7;t.px=t.x;t.py=t.y;}
+  else{t.spd=0;}},16);}
 // ================= ui =================
 var domBox=document.getElementById('doms'),envBox=document.getElementById('envs'),qualBox=document.getElementById('quals'),envLbl=document.getElementById('envLbl'),hsub=document.getElementById('hsub');
 var SUBT={water:'touch the water',earth:'shape the ground',air:'ride the wind',fire:'touch the flame',ice:'grow the frost',bolt:'draw the lightning',metal:'bend the chrome',gem:'grow the gems',turbo:'bend the energy'};
