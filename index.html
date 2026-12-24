@@ -1426,7 +1426,7 @@ function bendTouch(id,t,dt){
    if(!VORTS[id])VORTS[id]={x:px,y:py,age:0};
    var vv=VORTS[id];vv.x=px;vv.y=py;vv.age+=dt;
    for(var i=0;i<3;i++){var aa=Math.random()*6.283,rr=(24+Math.random()*46)*pDpr;
-    var pp=mkP((vv.x+Math.cos(aa)*rr)/pcv.width,1-(vv.y+Math.sin(aa)*rr)/pcv.height,0,0);
+    var pp=mkP((vv.x+Math.cos(aa)*rr)/pcv.width,(vv.y+Math.sin(aa)*rr)/pcv.height,0,0);
     pp.vx=-Math.sin(aa)*(90+Math.random()*60);pp.vy=Math.cos(aa)*(90+Math.random()*60);
     pp.life=.5+Math.random()*.5;P.push(pp);}}
  }else if(Sdom==='ice'){
