@@ -1649,7 +1649,7 @@ function fr(tms){
  tNow=tms/1000;
  var rdt=lastT?Math.min(.05,tNow-lastT):.016;lastT=tNow;
  buildTouch();updEvents();
- if(BEND[Sdom]){glc.style.display='none';bendSweep();for(var _bid in touches)bendTouch(_bid,touches[_bid],rdt);pFrame(rdt,bendBG);audioFrame();return;}
+ if(BEND[Sdom]){try{glc.style.display='none';bendSweep();for(var _bid in touches)bendTouch(_bid,touches[_bid],rdt);pFrame(rdt,bendBG);audioFrame();}catch(_pe){document.title='ERR '+(_pe.message||_pe);}if(new URLSearchParams(location.search).get('probe')){document.title=(document.title.indexOf('ERR')===0?document.title:('F'+((window.__fc=(window.__fc||0)+1)%1000)+' BS'+Object.keys(BS).length+' P'+P.length+' MV'+(window.__pmc||0)+' T'+Object.keys(touches).length));}return;}
  if(glc.style.display==='none')glc.style.display='';
  if(cur.rain&&Math.random()<.05)pushEvent(Math.random(),Math.random(),-(.2+Math.random()*.15));
  if(cur.f[1]>0&&Math.random()<.005*cur.f[1]){flashV=1;spawnBolt(Math.random(),.25+Math.random()*.3);}
