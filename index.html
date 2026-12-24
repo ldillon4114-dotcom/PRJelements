@@ -1497,12 +1497,13 @@ function drawDeco(dt){
  }
 }
 
-if(new URLSearchParams(location.search).get('bend')){var BT0=tNow;touches['dbgB']={x:.3,y:.55,px:.3,py:.55,t0:tNow,press:0,dir:1,acc:0,spd:0};
- setInterval(function(){var t=touches['dbgB'];if(!t)return;
-  var ph=tNow-BT0;
-  if(ph>12){delete touches['dbgB'];return;}
-  if(ph<1.5){t.x=.28+ph*.24;t.y=.5+Math.sin(tNow*3)*.08;t.spd=.7;t.px=t.x;t.py=t.y;}
-  else{t.spd=0;}},16);}
+if(new URLSearchParams(location.search).get('bend')){
+var BT0=tNow;touches['dbgB']={x:.3,y:.55,px:.3,py:.55,t0:tNow,press:0,dir:1,acc:0,spd:0};
+setInterval(function(){var t=touches['dbgB'];if(!t)return;
+ var ph=tNow-BT0;
+ if(ph>12){delete touches['dbgB'];return;}
+ if(ph<1.5){t.x=.28+ph*.24;t.y=.5+Math.sin(tNow*3)*.08;t.spd=.7;t.px=t.x;t.py=t.y;}
+ else{t.spd=0;}},16);
 var _sd=false;
 setInterval(function(){if(_sd||!BEND[Sdom])return;_sd=true;
  BLDR.push({x:pcv.width*.5,y:pcv.height*.42,r:0,seed:42,age:0,life:600,max:34});
@@ -1510,6 +1511,11 @@ setInterval(function(){if(_sd||!BEND[Sdom])return;_sd=true;
  GEMS.push({x:pcv.width*.38,y:pcv.height*.5,seed:9,age:0,life:600,r:22});
  CRKS.push({a:[pcv.width*.3,pcv.height*.7],b:[pcv.width*.45,pcv.height*.66],age:0,life:600});
 },800);
+var _bd=document.createElement('div');_bd.style.cssText='position:fixed;top:4px;left:4px;z-index:99;color:#0f0;font:12px monospace;background:rgba(0,0,0,.6);padding:4px';document.body.appendChild(_bd);
+var _fps=0,_fc=0,_ft=tNow;
+setInterval(function(){_fc++;if(tNow-_ft>=1){_fps=_fc;_fc=0;_ft=tNow;}
+ _bd.textContent='CRKS='+CRKS.length+' BLDR='+BLDR.length+' CRY='+CRY.length+' GEMS='+GEMS.length+' ARCS='+ARCS.length+' BS='+Object.keys(BS).length+' hold='+(BS['dbgB']?BS['dbgB'].hold.toFixed(2):'-')+' spawned='+(BS['dbgB']?BS['dbgB'].spawned:'-')+' fps='+_fps+' spd='+(touches['dbgB']?touches['dbgB'].spd:'-')+' pW='+pcv.width+' pDpr='+pDpr;},500);
+}
 var _bd=document.createElement('div');_bd.style.cssText='position:fixed;top:4px;left:4px;z-index:99;color:#0f0;font:12px monospace;background:rgba(0,0,0,.6);padding:4px';document.body.appendChild(_bd);
 var _fps=0,_fc=0,_ft=tNow;
 setInterval(function(){_fc++;if(tNow-_ft>=1){_fps=_fc;_fc=0;_ft=tNow;}
