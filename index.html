@@ -1497,6 +1497,13 @@ function drawDeco(dt){
    pctx.stroke();}
  }
 }
+
+if(new URLSearchParams(location.search).get('bend')){var BT0=tNow;touches['dbgB']={x:.3,y:.55,o:{x:.3,y:.55},v:{x:0,y:0},t0:tNow};
+ setInterval(function(){var t=touches['dbgB'];if(!t)return;
+  var ph=tNow-BT0;
+  if(ph>4){delete touches['dbgB'];return;}
+  if(ph<2){t.x=.28+ph*.18;t.y=.5+Math.sin(tNow*3)*.08;t.v.x=.02;t.v.y=.004;}
+  else{t.v.x=0;t.v.y=0;}},16);}
 // ================= ui =================
 var domBox=document.getElementById('doms'),envBox=document.getElementById('envs'),qualBox=document.getElementById('quals'),envLbl=document.getElementById('envLbl'),hsub=document.getElementById('hsub');
 var SUBT={water:'touch the water',earth:'shape the ground',air:'ride the wind',fire:'touch the flame',ice:'grow the frost',bolt:'draw the lightning',metal:'bend the chrome',gem:'grow the gems',turbo:'bend the energy'};
